@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>구동화 · SK하이닉스 청년 Hy-Po 면접 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* SK Hynix Red & Deep Dark Theme */
+  --bg:#0f0f0f;--s1:#1a1a1a;--s2:#242424;
+  --b1:rgba(255,255,255,.08);--b2:rgba(255,255,255,.15);
+  --ac:#E1002A;--ac2:#F04E23;--acd:rgba(225,0,42,.15);
+  --go:#C8A45A;--god:rgba(200,164,90,.12);
+  --gr:#3DB88A;--grd:rgba(61,184,138,.12);
+  --re:#E25A5A;--red:rgba(226,90,90,.12);
+  --am:#E2943A;--amd:rgba(226,148,58,.12);
+  --pu:#9B8FE8;--pud:rgba(155,143,232,.12);
+  --te:#3BBFB8;--ted:rgba(59,191,184,.12);
+  --t1:#F5F5F5;--t2:#B0B0B0;--t3:#7A7A7A;
+  --sans:'Noto Sans KR',sans-serif;
+  --serif:'Noto Serif KR',serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);line-height:1.7;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 20% 10%,rgba(225,0,42,.05) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 80% 90%,rgba(240,78,35,.04) 0%,transparent 50%);
+  pointer-events:none;z-index:0}
+
+/* ── 헤더 ── */
+.hero{position:relative;z-index:1;padding:44px 40px 32px;border-bottom:1px solid var(--b1)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--ac2);text-transform:uppercase;margin-bottom:10px}
+.hero-name{font-family:var(--serif);font-size:36px;font-weight:700;margin-bottom:4px}
+.hero-sub{font-size:15px;color:var(--t2);margin-bottom:14px}
+.slogan-badge{display:inline-block;font-family:var(--serif);font-size:14px;color:var(--t1);padding:7px 15px;border:1px solid rgba(225,0,42,.4);border-radius:4px;background:var(--acd)}
+.d7-badge{display:inline-block;font-size:12px;font-weight:500;padding:5px 14px;border-radius:99px;background:var(--red);color:var(--re);border:1px solid rgba(226,90,90,.3);margin-left:10px;vertical-align:middle}
+.hero-tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.htag{font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid var(--b2);color:var(--t2);background:var(--s1)}
+
+/* ── 레이아웃 ── */
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 210px);position:relative;z-index:1}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--b1);padding:20px 0;background:var(--s1)}
+.sidebar::-webkit-scrollbar{width:2px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.nav-sec{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;padding:0 16px;margin:16px 0 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);border-left:2px solid transparent;transition:all .15s;text-decoration:none}
+.nav-item:hover{color:var(--t1);background:rgba(255,255,255,.04)}
+.nav-item.active{color:var(--ac2);border-left-color:var(--ac2);background:var(--acd)}
+.ndot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.nnum{font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--t3);margin-left:auto}
+
+.main{padding:32px 40px;max-width:800px}
+.section{margin-bottom:52px;padding-top:12px}
+.sec-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--b1)}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--ac2);letter-spacing:1px}
+.sec-title{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.3px}
+
+/* ── 카드 ── */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.card-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;user-select:none}
+.card-hd:hover{background:rgba(255,255,255,.03)}
+.card-q{flex:1;font-size:14px;font-weight:500;color:var(--t1);line-height:1.5}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0}
+.chev{font-size:11px;color:var(--t3);flex-shrink:0;margin-top:3px;transition:transform .22s}
+.card.open .chev{transform:rotate(180deg)}
+.card-body{display:none}
+.card.open .card-body{display:block}
+
+.cb-sec{padding:12px 16px;border-top:1px solid var(--b1)}
+.cb-lbl{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.cb-dot{width:6px;height:6px;border-radius:50%}
+.cb-txt{font-size:13px;color:var(--t1);line-height:1.78}
+.cb-txt em{font-style:normal;background:var(--acd);color:var(--ac2);padding:1px 4px;border-radius:3px;font-weight:500}
+.cb-dim{font-size:13px;color:var(--t2);line-height:1.78}
+
+/* ── 태그 ── */
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500}
+.tb{background:rgba(74,107,255,.2);color:#7CB8F5;border:1px solid rgba(74,107,255,.3)}
+.tg{background:rgba(61,184,138,.2);color:#5DD4A8;border:1px solid rgba(61,184,138,.3)}
+.tam{background:rgba(226,148,58,.2);color:#F0B060;border:1px solid rgba(226,148,58,.3)}
+.tr{background:rgba(226,90,90,.2);color:#F08080;border:1px solid rgba(226,90,90,.3)}
+.tp{background:rgba(155,143,232,.2);color:#B8AEFF;border:1px solid rgba(155,143,232,.3)}
+.tt{background:rgba(59,191,184,.2);color:#5DDBD4;border:1px solid rgba(59,191,184,.3)}
+.tgo{background:rgba(200,164,90,.2);color:#D4AE6A;border:1px solid rgba(200,164,90,.3)}
+.tgr{background:rgba(255,255,255,.07);color:var(--t2);border:1px solid var(--b2)}
+
+.warn{padding:8px 12px;background:rgba(226,148,58,.1);border-left:2px solid var(--am);border-radius:0 6px 6px 0;font-size:12px;color:var(--am);line-height:1.6;margin-top:6px}
+.tip{padding:8px 12px;background:var(--acd);border-left:2px solid var(--ac2);border-radius:0 6px 6px 0;font-size:12px;color:var(--ac2);line-height:1.6;margin-top:6px}
+.good{padding:8px 12px;background:var(--grd);border-left:2px solid var(--gr);border-radius:0 6px 6px 0;font-size:12px;color:var(--gr);line-height:1.6;margin-top:6px}
+.kw-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.kw{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--b2);color:var(--t2)}
+
+/* ── 모의면접 ── */
+.mock-wrap{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:20px}
+.mock-dots{display:flex;gap:6px;margin-bottom:14px}
+.mdot{width:9px;height:9px;border-radius:50%;background:var(--b2);border:1px solid var(--b2);transition:all .2s}
+.mdot.cur{background:var(--ac2);border-color:var(--ac2);transform:scale(1.3)}
+.mdot.done{background:var(--gr);border-color:var(--gr)}
+.mock-q{background:var(--s2);border-radius:8px;padding:14px;margin-bottom:12px}
+.mock-inp{width:100%;resize:none;font-size:13px;padding:10px 13px;border-radius:8px;border:1px solid var(--b2);background:rgba(255,255,255,.04);color:var(--t1);font-family:var(--sans);min-height:90px;margin-bottom:8px;outline:none;transition:border-color .15s}
+.mock-inp:focus{border-color:var(--ac2)}
+.mock-btns{display:flex;gap:8px}
+.btn-ev{flex:1;padding:9px;border-radius:8px;border:1px solid rgba(225,0,42,.4);background:var(--acd);color:var(--ac2);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--sans)}
+.btn-sk{padding:9px 14px;border-radius:8px;border:1px solid var(--b2);background:transparent;color:var(--t2);font-size:13px;cursor:pointer;font-family:var(--sans)}
+.btn-nx{flex:1;padding:9px;border-radius:8px;border:1px solid rgba(61,184,138,.3);background:var(--grd);color:var(--gr);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--sans)}
+.eval-card{background:var(--s2);border-radius:8px;padding:10px 13px;margin-bottom:8px}
+.eval-lbl{font-size:10px;color:var(--t3);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
+.chips{display:flex;gap:6px}
+.chip{flex:1;text-align:center;padding:8px;background:rgba(255,255,255,.04);border-radius:6px;border:1px solid var(--b1)}
+.chip-v{font-size:18px;font-weight:500}
+.chip-l{font-size:10px;color:var(--t3);margin-top:2px}
+
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:none}.main{padding:20px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">SK하이닉스 · 청년 Hy-Po(하이포) 면접 코칭 가이드</div>
+  <div class="hero-name">구동화</div>
+  <div class="hero-sub">건국대 화학공학 편입 (전: 성균관대 고분자공학) · 학점 3.58/4.5 (110학점)</div>
+  <div>
+    <span class="slogan-badge">"빈틈없는 성실로 빚어내는 메모리의 확신"</span>
+  </div>
+  <div class="hero-tags">
+    <span class="htag">고분자+화공 융합</span>
+    <span class="htag">사진 공모전(관찰/니즈 파악)</span>
+    <span class="htag">한계 없는 배움</span>
+    <span class="htag">실행력(VWBE)</span>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-sec">STEP 1 · 하이포 분석</div>
+  <a class="nav-item active" href="#gap"><span class="ndot" style="background:#E25A5A"></span>Hy-Po 합격 갭 분석</a>
+  <a class="nav-item" href="#job"><span class="ndot" style="background:#3BBFB8"></span>전공 & 직무 핏</a>
+  <div class="nav-sec">STEP 2 · 전략 브랜딩</div>
+  <a class="nav-item" href="#brand"><span class="ndot" style="background:#E2943A"></span>브랜딩 무기화</a>
+  <a class="nav-item" href="#rev"><span class="ndot" style="background:#E2943A"></span>편입 꼬리표 역전</a>
+  <div class="nav-sec">STEP 3 · 기출 Q&A</div>
+  <a class="nav-item" href="#q1"><span class="ndot" style="background:#4A8ED9"></span>필수 & 자기소개<span class="nnum">3</span></a>
+  <a class="nav-item" href="#q2"><span class="ndot" style="background:#9B8FE8"></span>Hy-Po 동기 & 포부<span class="nnum">3</span></a>
+  <a class="nav-item" href="#q3"><span class="ndot" style="background:#3DB88A"></span>경험 & 인성 검증<span class="nnum">2</span></a>
+  <div class="nav-sec">STEP 4 · 실전 훈련</div>
+  <a class="nav-item" href="#mock"><span class="ndot" style="background:#ac2"></span>인터랙티브 모의면접</a>
+</aside>
+
+<main class="main">
+
+<section class="section" id="gap">
+  <div class="sec-hd"><span class="sec-num">01</span><h2 class="sec-title">청년 Hy-Po 합격자 데이터 갭 분석</h2></div>
+  <div style="background:var(--s2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:13px;color:var(--t2);line-height:1.7">
+    청년 Hy-Po는 완성된 스펙(인턴, 논문)보다 <strong>'반도체 산업에 대한 관심도', '도전적인 학습 태도', '전공의 기본기'</strong>를 최우선으로 평가합니다. 
+  </div>
+  <div id="gap-list"></div>
+</section>
+
+<section class="section" id="job">
+  <div class="sec-hd"><span class="sec-num">02</span><h2 class="sec-title">전공 기반 반도체 공정 연결</h2></div>
+  <div id="course-list"></div>
+</section>
+
+<section class="section" id="brand">
+  <div class="sec-hd"><span class="sec-num">03</span><h2 class="sec-title">자기소개서 기반 브랜딩 무기화</h2></div>
+  <div style="background:linear-gradient(135deg,rgba(225,0,42,.12),rgba(240,78,35,.08));border:1px solid rgba(225,0,42,.25);border-radius:10px;padding:16px 20px;margin-bottom:14px">
+    <div style="font-size:11px;color:var(--ac2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;font-family:var(--mono)">메인 슬로건</div>
+    <div style="font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:4px">"공정은 촘촘하게, 열정은 막힘없이"</div>
+    <div style="font-size:13px;color:var(--t2)">성실함으로 배우고, 능동적인 실행력으로 증명하는 하이포 인재</div>
+  </div>
+  <div id="brand-list"></div>
+</section>
+
+<section class="section" id="rev">
+  <div class="sec-hd"><span class="sec-num">04</span><h2 class="sec-title">편입(성균관대→건국대) 질문 완벽 방어</h2></div>
+  <div style="background:var(--s2);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:13px;color:var(--t2);line-height:1.7">
+    한국 정서상 성균관대에서 건국대로의 편입은 면접관의 호기심(또는 압박)을 유발합니다. 이를 <strong>"반도체 공정(화학공학)에 대한 뚜렷한 목표 의식"</strong>으로 180도 역전시켜야 합니다.
+  </div>
+  <div id="rev-list"></div>
+</section>
+
+<section class="section" id="q1">
+  <div class="sec-hd"><span class="sec-num">05</span><h2 class="sec-title">필수 & 자기소개 (3개)</h2></div>
+  <div id="qa1"></div>
+</section>
+<section class="section" id="q2">
+  <div class="sec-hd"><span class="sec-num">06</span><h2 class="sec-title">Hy-Po 지원동기 & 입사 후 포부 (3개)</h2></div>
+  <div id="qa2"></div>
+</section>
+<section class="section" id="q3">
+  <div class="sec-hd"><span class="sec-num">07</span><h2 class="sec-title">경험 & 인성 검증 (2개)</h2></div>
+  <div id="qa3"></div>
+</section>
+
+<section class="section" id="mock">
+  <div class="sec-hd"><span class="sec-num">08</span><h2 class="sec-title">인터랙티브 모의면접</h2></div>
+  <div class="mock-wrap"><div id="mock-con"></div></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ── 데이터 ──
+const GAP=[
+  {l:'학점 및 전공 기초 (3.58/4.5)',m:80,a:85,j:'보통',c:'#E2943A',
+   d:'Hy-Po 합격자 평균(약 3.6~3.8)과 비슷하나, "편입 후 적응"이라는 페널티를 이겨낸 점수입니다.',
+   s:'단순히 성실함을 어필하기보다, "새로운 화공 전공을 스펀지처럼 빠르게 흡수했다"는 하이포(VWBE) 기질로 연결하세요.'},
+  {l:'전공 핏 (고분자 + 화학공학)',m:95,a:80,j:'강점',c:'#3DB88A',
+   d:'성균관대 고분자공학 기초 + 건국대 화공(열/유체/물리화학) 심화 테크트리.',
+   s:'메모리 반도체의 포토(PR), 에칭, 세정 공정에 완벽히 들어맞는 전공 조합입니다. "소재의 물성(고분자)과 공정의 흐름(화공)을 모두 이해한다"고 어필하세요.'},
+  {l:'관찰력 및 팀워크 (사진 공모전)',m:90,a:75,j:'강점',c:'#3DB88A',
+   d:'공학적 스펙은 아니지만, 타인의 니즈를 파악하고 결과물을 내는 능동적 성향 증명.',
+   s:'"데이터 너머의 맥락을 읽는 엔지니어"라는 본인의 키워드와 연결하여, 수율 분석 시 남들이 놓치는 미세한 Defect를 잡아낼 수 있는 관찰력으로 승화시키세요.'},
+];
+
+const COURSES=[
+  ['화공 및 고분자공학 기초','고분자공학, 고분자응용, 유기화학1','포토레지스트(PR), CMP 슬러리 등 반도체 핵심 소재의 화학적 메커니즘 이해'],
+  ['공정 설계 및 해석','화공에너지수지, 물리화학1','반도체 CVD/ALD 증착 공정 시 온도/압력에 따른 화학 반응 최적화 이해'],
+  ['융합 및 문제해결','공학수학2 (A)','수학적 모델링을 통한 공정 변수(온도, 가스 유량 등) 데이터 분석 역량 베이스'],
+];
+
+const BRAND=[
+  {q:'"데이터를 넘어 마음까지 포착하는 엔지니어"',a:'숫자만 보는 기계적 공학자가 아니라, 현장에서 동료와 협력사의 <strong>숨은 니즈까지 파악(Capture)하여 협업</strong>을 이끌어내는 인재상입니다.'},
+  {q:'"한계 없는 배움으로 공정의 온도를 높이다"',a:'새로운 분야(사진, 타 전공)에 주저 없이 뛰어드는 <strong>적극성(VWBE)</strong>을 열전달(Heat Transfer)에 비유하여, 조직에 활력을 불어넣는 캐릭터를 구축합니다.'},
+  {q:'"낯선 분야도 끝까지 내 것으로 만드는 사람"',a:'Hy-Po라는 새로운 교육 환경에 던져졌을 때, 누구보다 빠르게 지식을 흡수하고 실무에 적용할 수 있는 <strong>"압축 성장형 인재"</strong>임을 강조합니다.'}
+];
+
+const REV=[
+  {q:'"성균관대(고분자)에서 건국대(화공)로 편입한 이유가 무엇인가요? 보통 반대로 하지 않나요?"',cat:'최대 압박',cc:'tr',kdb:'목표 지향적 결단',
+   before:'학교 네임밸류보다 화학공학이라는 전공이 반도체 취업에 더 유리할 것 같아서 편입했습니다.',bwhy:'단순 취업 목적의 수동적인 선택으로 보임.',
+   after:'<strong>고분자 소재의 "물성"을 연구하는 것을 넘어, 이를 실제 양산 시스템에 적용하는 "공정(Process)" 전체를 숲의 관점에서 설계하고 싶었기 때문입니다.</strong> 전적대에서 고분자 기초를 탄탄히 다졌지만, 반도체 8대 공정의 핵심인 유체 흐름과 열전달 등을 깊이 있게 다루는 화학공학에 대한 갈증이 컸습니다. 학교의 이름보다 <strong>제가 목표로 하는 "반도체 공정 엔지니어"라는 확고한 방향성</strong>을 위해 주저 없이 편입을 결단하고 화공 지식을 스펀지처럼 흡수했습니다.',
+   kws:['소재의 물성','양산 시스템 적용','공정(Process)','방향성 결단'],
+   tip:'"더 나은 배움을 향한 주도적인(Voluntarily) 선택"이었음을 어필하면 SK하이닉스 인재상(VWBE)에 정확히 꽂힙니다.'}
+];
+
+const QAS={
+  qa1:[
+    {q:'1분 자기소개를 해주세요.',cat:'자기소개',cc:'tb',kdb:'열정과 기초',
+     before:'안녕하세요. 건국대 화공 편입생 구동화입니다. 열심히 하겠습니다.',bwhy:'밋밋하고 본인만의 색깔(브랜딩)이 없음.',
+     after:'안녕하십니까, <strong>빈틈없는 성실로 메모리의 확신을 빚어내는 지원자 구동화</strong>입니다. 저의 무기는 "한계 없는 확장성"입니다. 첫째, 고분자공학에서 화학공학으로 편입하며 소재의 화학적 물성과 공정의 물리적 흐름을 아우르는 시야를 길렀습니다. 둘째, 사진 공모전 등 낯선 분야에서도 데이터 너머의 디테일을 포착하는 집요함으로 성과를 냈습니다. SK하이닉스 Hy-Po 과정에서도 이 <strong>"막힘없는 흡수력"</strong>을 발휘해, 어떤 공정 교육이든 가장 빠르게 스펀지처럼 흡수하는 실무형 인재로 진화하겠습니다.',
+     kws:['빈틈없는 성실','확장성','소재와 공정 시야','막힘없는 흡수력'],
+     tip:'작성하신 장단점 워딩("빈틈없는 성실", "막힘없는 열정")을 자기소개 전면에 배치.'},
+    {q:'본인의 성격의 장단점은 무엇인가요?',cat:'인성',cc:'tam',kdb:'성실함의 양면',
+     before:'단점은 거절을 잘 못하는 것이고 장점은 성실한 것입니다.',bwhy:'누구나 하는 뻔한 대답.',
+     after:'저의 가장 큰 장점이자 단점은 <strong>"거절을 못 할 정도로 책임감이 강하다는 것"</strong>입니다. 팀 프로젝트나 낯선 과제가 주어질 때 제 몫이 아니더라도 책임감 있게 끝까지 완수하려다 보니 스스로 과부하가 걸릴 때가 있었습니다. 하지만 이를 극복하기 위해 <strong>작업의 우선순위를 데이터 기반으로 구조화하는 습관</strong>을 들였습니다. 이 빈틈없는 책임감은 향후 반도체 공정에서 단 하나의 Defect도 허용하지 않는 "무결점(Zero Defect)" 업무 태도로 빛을 발할 것입니다.',
+     kws:['책임감','과부하 제어','우선순위 구조화','무결점(Zero Defect)'],
+     tip:'단점을 "업무에 대한 맹렬한 책임감"으로 포장하고 반도체의 핵심 가치(수율/무결점)로 연결.'},
+  ],
+  qa2:[
+    {q:'(기출) SK하이닉스 청년 Hy-Po에 지원한 동기가 무엇인가요?',cat:'지원동기',cc:'tb',kdb:'성장 의지',
+     before:'반도체 산업이 유망하고 SK하이닉스가 최고 기업이라서 지원했습니다.',bwhy:'하이포 "프로그램"에 대한 니즈가 부족함.',
+     after:'<strong>학교에서 배운 화학공학적 이론을 SK하이닉스의 실제 현장 스케일로 "스케일업"하고 싶기 때문입니다.</strong> 책에서 배운 열역학과 유체 흐름이 실제 10나노급 에칭 공정에서 어떻게 변수로 작용하는지, 현업 선배님들의 시각을 직접 보고 배우고 싶습니다. <strong>"성실함으로 배우고, 실행으로 증명하다"</strong>라는 제 가치관을 가장 폭발적으로 성장시킬 수 있는 곳이 하이포의 실무 중심 교육이라 확신하여 지원했습니다.',
+     kws:['이론의 스케일업','현장 스케일','실제 변수 작용','성실함과 실행'],
+     tip:'"배우고자 하는 굶주림(Hungry)"을 강하게 어필해야 하는 인턴/교육형 질문입니다.'},
+    {q:'입사 후 포부 (Hy-Po 수료 이후 SK하이닉스 입사 시 목표)',cat:'포부',cc:'tg',kdb:'전문성',
+     before:'하이포 수료 후 꼭 입사해서 회사의 이익에 기여하는 엔지니어가 되겠습니다.',bwhy:'구체성이 결여된 추상적 포부.',
+     after:'<strong>"한계 없는 배움으로 공정의 온도를 높이는 공정 전문가"</strong>가 되겠습니다. 먼저 하이포 수료 후 신입으로 입사하면, 1년 차에는 고분자와 화공 지식을 살려 CMP 및 세정 공정의 소재/유체 제어 메커니즘을 완벽히 제 것으로 만들겠습니다. 3년 차에는 <strong>사진 공모전에서 발휘했던 "미세한 차이를 포착하는 관찰력"을 수율 분석에 적용</strong>하여, 기존에 놓치고 있던 수율 저하의 근본 원인을 파악하고 공정 레시피를 개선하는 핵심 엔지니어로 성장하겠습니다.',
+     kws:['공정의 온도','소재/유체 제어','관찰력 적용','수율 저하 원인 파악'],
+     tip:'1년차(빠른 학습/적응) -> 3년차(본인의 무기를 활용한 수율 개선)의 구조로 답변.'},
+    {q:'(기출) 반도체 8대 공정 중 가장 관심 있는 공정과 그 이유는?',cat:'직무 관심도',cc:'tg',kdb:'전공 핏',
+     before:'포토 공정이 제일 중요하다고 생각해서 관심이 많습니다.',bwhy:'본인만의 논리(전공)가 결여됨.',
+     after:'<strong>에칭(Etching) 공정과 세정(Cleaning) 공정</strong>에 가장 큰 관심이 있습니다. 두 공정 모두 미세한 가스 유량, 식각액의 농도, 반응 온도 등 <strong>화학공학에서 배우는 "유체역학과 물질 전달"의 원리가 가장 집약적으로 적용되는 곳</strong>이기 때문입니다. 특히 제가 전적대에서 배운 고분자공학 지식은 에칭 시 보호막 역할을 하는 PR(포토레지스트)의 물성을 이해하는 데 큰 도움이 되며, 이를 바탕으로 선택비(Selectivity)를 높이는 공정 조건 탐색에 기여하고 싶습니다.',
+     kws:['에칭/세정','유체역학/물질전달','PR 고분자 물성','선택비(Selectivity)'],
+     tip:'본인의 두 가지 전공 무기(화공+고분자)를 공정의 파라미터(변수)와 절묘하게 연결.'},
+  ],
+  qa3:[
+    {q:'사진 공모전 경험이 공정 엔지니어 업무에 어떻게 도움이 될까요?',cat:'경험 연결',cc:'tp',kdb:'통찰력',
+     before:'사진을 잘 찍으니 나중에 부서 행사 때 사진을 잘 찍을 수 있습니다.',bwhy:'공대생의 유머로는 위험. 직무 역량으로 치환해야 함.',
+     after:'<strong>"데이터 이면의 원인을 포착하는 통찰력"</strong>으로 도움이 될 것입니다. 좋은 사진을 찍으려면 피사체(결과물)만 보는 것이 아니라, 조명의 각도, 바람, 주변 배경(공정 변수)을 모두 세팅하고 제어해야 합니다. 반도체 공정도 마찬가지입니다. 웨이퍼에 불량이 났을 때 결과 수치만 보는 것이 아니라, <strong>그 불량을 야기한 챔버 내 온도, 압력, 가스 비율의 "맥락"을 종합적으로 포착하고 세팅하는 엔지니어</strong>가 되겠습니다.',
+     kws:['이면의 원인 포착','주변 변수 세팅','불량의 맥락','종합적 제어'],
+     tip:'작성하신 "데이터를 넘어 마음까지 포착"이라는 슬로건을 반도체 "결함 분석(Defect Analysis)"으로 매끄럽게 연결.'},
+    {q:'(기출) 살아오면서 가장 열정적으로 도전했던 경험은?',cat:'열정/도전',cc:'tp',kdb:'VWBE',
+     before:'편입 공부를 열심히 해서 합격한 것입니다.',bwhy:'조금 부족함. 편입 후의 능동적 액션이 필요.',
+     after:'<strong>새로운 화공 전공을 제 것으로 만들기 위해 몰입했던 편입 직후의 첫 학기</strong>입니다. 기존 고분자공학과 다른 역학 과목(열/유체 등)을 따라가기 위해, 남들보다 2배의 전공 서적을 뒤적이며 기초를 다졌습니다. 단순히 학점을 따는 것을 넘어, 이 수식들이 <strong>"실제 화학 공장에서 어떻게 쓰일까?"를 고민하며 끈질기게 교수님께 질문</strong>했습니다. 낯선 설렘을 확신으로 바꾼 이 치열한 몰입의 경험은, 하이포에서 새로운 반도체 실무를 마주할 때도 가장 강력한 원동력이 될 것입니다.',
+     kws:['역학 과목 몰입','수식의 실제 적용','끈질긴 질문','설렘을 확신으로'],
+     tip:'SK하이닉스가 가장 사랑하는 "스스로 알 때까지 파고드는(Voluntarily) 독종 기질" 어필.'},
+  ],
+};
+
+function renderCard(id,q,tags,body){
+  return`<div class="card" id="${id}">
+    <div class="card-hd" onclick="document.getElementById('${id}').classList.toggle('open')">
+      <div style="flex:1">
+        <div class="card-q">${q}</div>
+        <div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">${tags}</div>
+      </div>
+      <span class="chev">▼</span>
+    </div>
+    <div class="card-body">${body}</div>
+  </div>`;
+}
+
+function kwRow(kws){return`<div class="kw-row">${kws.map(k=>`<span class="kw">${k}</span>`).join('')}</div>`;}
+
+// ── Render ──
+document.getElementById('gap-list').innerHTML=GAP.map((d,i)=>renderCard(
+  `gp${i}`,`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:14px;font-weight:500">${d.l}</span><span class="tag ${d.j==='강점'?'tg':d.j==='약점'?'tr':'tam'}">${d.j}</span></div>
+  <div style="display:flex;align-items:center;gap:7px"><div style="flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden"><div style="height:100%;width:${d.m}%;background:${d.c};border-radius:3px"></div></div></div>`,
+  '',
+  `<div class="cb-sec"><div class="cb-txt">${d.d}</div><div class="tip" style="margin-top:8px"><strong>어필 포인트:</strong> ${d.s}</div></div>`
+)).join('');
+
+document.getElementById('course-list').innerHTML=COURSES.map((c,i)=>renderCard(
+  `cr${i}`,`<div style="display:flex;align-items:center;gap:8px"><span class="tag tb">${c[0]}</span><span style="font-size:13px;color:var(--t1);flex:1">${c[1]}</span></div>`,
+  '',
+  `<div class="cb-sec"><div class="cb-txt">"해당 과목을 통해 <em>${c[2]}</em>할 수 있는 공학적 사고를 길렀습니다."</div></div>`
+)).join('');
+
+document.getElementById('brand-list').innerHTML=BRAND.map((b,i)=>`
+<div style="background:var(--s1);border:1px solid var(--b2);border-radius:8px;padding:12px 14px;margin-bottom:8px">
+  <div style="font-size:13px;font-weight:600;color:var(--ac2);margin-bottom:4px">${b.q}</div>
+  <div style="font-size:12.5px;color:var(--t1);line-height:1.6">${b.a}</div>
+</div>`).join('');
+
+document.getElementById('rev-list').innerHTML=REV.map((d,i)=>renderCard(
+  `rv${i}`,d.q,
+  `<span class="tag ${d.cc}">${d.cat}</span>${d.kdb?`<span class="tag tp">방어 논리: ${d.kdb}</span>`:''}`,
+  `<div class="cb-sec"><div class="cb-lbl"><span class="cb-dot" style="background:#E25A5A"></span><span style="color:var(--re)">탈락 위험 답변</span></div>
+   <div class="cb-dim">${d.before}</div><div class="warn"><strong>위험도:</strong> ${d.bwhy}</div></div>
+  <div class="cb-sec" style="background:rgba(61,184,138,.04)"><div class="cb-lbl"><span class="cb-dot" style="background:#3DB88A"></span><span style="color:var(--gr)">강점 역전 답변 (추천)</span></div>
+   <div class="cb-txt">${d.after}</div>${kwRow(d.kws)}</div>
+  <div class="cb-sec"><div class="tip">${d.tip}</div></div>`
+)).join('');
+
+function renderQA(items,containerId){
+  document.getElementById(containerId).innerHTML=items.map((d,i)=>renderCard(
+    `${containerId}_${i}`,d.q,
+    `<span class="tag ${d.cc}">${d.cat}</span>${d.kdb?`<span class="tag tp">핵심 타겟: ${d.kdb}</span>`:''}`,
+    `<div class="cb-sec"><div class="cb-lbl"><span class="cb-dot" style="background:#E25A5A"></span><span style="color:var(--re)">일반적인 답변</span></div>
+     <div class="cb-dim">${d.before}</div><div class="warn"><strong>문제점:</strong> ${d.bwhy}</div></div>
+    <div class="cb-sec" style="background:rgba(61,184,138,.04)"><div class="cb-lbl"><span class="cb-dot" style="background:#3DB88A"></span><span style="color:var(--gr)">Hy-Po 맞춤형 스크립트</span></div>
+     <div class="cb-txt">${d.after}</div>${kwRow(d.kws)}</div>
+    <div class="cb-sec"><div class="tip">${d.tip}</div></div>`
+  )).join('');
+}
+
+renderQA(QAS.qa1,'qa1');
+renderQA(QAS.qa2,'qa2');
+renderQA(QAS.qa3,'qa3');
+
+// ── 모의면접 로직 ──
+const MQS=[
+  {cat:'기출 압박',cc:'tr',q:'"성균관대 고분자공학도 좋은데, 왜 굳이 건국대 화학공학으로 편입했죠?"',hint:'"소재(물성)" 중심에서 "공정(양산)" 전체를 보는 시야로의 확장 어필',kws:['소재의 물성','양산 시스템','공정 전체 설계','방향성 결단'],ref:'"고분자의 물성을 넘어 이를 실제 양산 라인에 적용하는 공정 전체를 숲의 관점에서 설계하고 싶어 화학공학을 선택했습니다."'},
+  {cat:'지원동기',cc:'tb',q:'"청년 하이포 과정에서 가장 얻어가고 싶은 역량은 무엇입니까?"',hint:'이론과 실무의 스케일업 + 능동적 학습 태도(VWBE)',kws:['이론의 스케일업','현장 스케일','변수 작용','실행으로 증명'],ref:'"학교에서 배운 열/유체역학 이론이 현장의 10나노급 에칭 공정에서 어떻게 변수로 작용하는지, 그 실무 감각을 스케일업 하고 싶습니다."'},
+  {cat:'포부',cc:'tg',q:'"하이포 수료 후 SK하이닉스에 입사한다면 어떤 엔지니어가 되고 싶나요?"',hint:'미세한 차이 포착(사진 공모전 강점) + 수율 개선',kws:['공정의 온도','관찰력 적용','수율 저하 원인 파악','핵심 엔지니어'],ref:'"한계 없는 배움으로 공정의 온도를 높이겠습니다. 사진 공모전에서 발휘한 디테일 관찰력을 활용해, 수율 저하의 근본 원인을 잡아내는 공정 전문가가 되겠습니다."'}
+];
+
+let mCur=0,mSc=[];
+function renderMock(){
+  const c=document.getElementById('mock-con');if(!c)return;
+  const q=MQS[mCur];
+  c.innerHTML=`
+  <div class="mock-dots">${MQS.map((_,i)=>`<div class="mdot${i===mCur?' cur':i<mCur?' done':''}"></div>`).join('')}</div>
+  <div class="mock-q">
+    <div style="margin-bottom:7px"><span class="tag ${q.cc}">${q.cat}</span></div>
+    <div style="font-size:15px;font-weight:500;margin-bottom:10px;line-height:1.5">${q.q}</div>
+    <div class="tip"><strong>공략 힌트:</strong> ${q.hint}</div>
+  </div>
+  <div id="meva"></div>
+  <textarea class="mock-inp" id="mans" placeholder="실제 면접이라 생각하고 소리 내어 말한 뒤 핵심을 타이핑해보세요..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,130)+'px'"></textarea>
+  <div class="mock-btns" id="mbtns">
+    <button class="btn-ev" onclick="evM()">답변 분석하기</button>
+    <button class="btn-sk" onclick="nxM()">건너뛰기</button>
+  </div>`;
+}
+
+function evM(){
+  const ans=document.getElementById('mans').value.trim();if(!ans)return;
+  const q=MQS[mCur];
+  const found=q.kws.filter(k=>ans.includes(k.split(' ')[0])); // 단순 키워드 매칭
+  const kwS=Math.round((found.length/q.kws.length)*100);
+  const pass=ans.length>20;
+  const tot=Math.min(100,Math.round(kwS*0.7+(pass?30:0)));
+  mSc.push(tot);
+  const col=tot>=70?'#3DB88A':tot>=50?'#E2943A':'#E25A5A';
+  
+  document.getElementById('meva').innerHTML=`
+  <div class="eval-card">
+    <div class="eval-lbl">Hy-Po 핏(Fit) 분석 결과</div>
+    <div class="chips">
+      <div class="chip"><div class="chip-v" style="color:${col}">${tot}</div><div class="chip-l">종합 점수</div></div>
+      <div class="chip"><div class="chip-v" style="color:${kwS>=50?'#3DB88A':'#E2943A'}">${found.length}/${q.kws.length}</div><div class="chip-l">핵심 키워드</div></div>
+    </div>
+  </div>
+  <div class="eval-card">
+    <div class="eval-lbl">모범 100점 스크립트</div>
+    <div style="font-size:13px;color:var(--t1);line-height:1.65">${q.ref}</div>
+  </div>`;
+  document.getElementById('mbtns').innerHTML=`<button class="btn-nx" onclick="nxM()" style="width:100%;padding:9px">다음 질문 방어하기 →</button>`;
+}
+
+function nxM(){
+  if(mCur<MQS.length-1){mCur++;renderMock();}
+  else{
+    const avg=mSc.length?Math.round(mSc.reduce((a,b)=>a+b,0)/mSc.length):0;
+    const col=avg>=70?'#3DB88A':avg>=50?'#E2943A':'#E25A5A';
+    document.getElementById('mock-con').innerHTML=`
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:12px;color:var(--t2)">모의면접 최종 전투력</div>
+      <div style="font-size:40px;font-weight:500;color:${col};margin:8px 0">${avg}점</div>
+      <div style="font-size:13px;color:${col};font-weight:500">${avg>=70?'Hy-Po 합격 가능성 매우 높음':'VWBE 핵심 키워드 반복 숙달 필요'}</div>
+    </div>
+    <div class="tip" style="margin-top:10px">단순히 배우겠다는 수동적 자세가 아니라, <strong>"내 무기(화공/고분자/관찰력)로 실무를 빠르게 장악하겠다"</strong>는 능동적 텐션(Tension)을 유지하세요.</div>
+    <button class="btn-ev" onclick="mCur=0;mSc=[];renderMock()" style="width:100%;padding:9px;margin-top:15px">다시 연습하기</button>`;
+  }
+}
+renderMock();
+
+// 네비게이션 스크롤 연동
+const navItems=document.querySelectorAll('.nav-item');
+const sections=document.querySelectorAll('.section');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navItems.forEach(n=>{n.classList.remove('active');if(n.getAttribute('href')==='#'+e.target.id)n.classList.add('active');});
+    }
+  });
+},{threshold:.2});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
